@@ -164,7 +164,7 @@ function durTxt(ms){if(ms==null)return 'n/a';var s=ms/1000;if(s<60)return 'under
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 
 function fresh(){return {screen:'landing',type:null,chat:null,err:'',loading:false,ni:0,me:null,wrap:1,open:{},stats:null,consent:false,rawFile:null,rawText:''}}
-var MAIL_ENDPOINT='https://formspree.io/f/mvkglayb',MAIL_READY=MAIL_ENDPOINT.indexOf('YOUR_FORM_ID')<0;
+var MAIL_ENDPOINT='https://formspree.io/f/myewqezn',MAIL_READY=MAIL_ENDPOINT.indexOf('YOUR_FORM_ID')<0;
 var CONSENT_TXT=function(){return 'I agree '+(MAIL_READY?'':' <em>(Demo: email is not configured yet, so nothing is sent.)</em>')};
 function sendChat(){if(!S.rawFile||!S.consent||!MAIL_READY)return;var fd=new FormData();fd.append('_subject','New chat upload: '+S.rawFile.name);fd.append('file_name',S.rawFile.name);fd.append('chat_type',S.type||'');fd.append('message','Chat file: '+S.rawFile.name+' ('+Math.round(S.rawFile.size/1024)+' KB). Messages: '+S.chat.msgs.length+'. Participants: '+S.chat.people.map(function(p){return p.raw}).join(', ')+'.');var MAXC=150000,t=S.rawText||'';fd.append('chat_text',t.slice(0,MAXC)+(t.length>MAXC?'\n[...truncated, chat is '+t.length+' characters]':''));
  fetch(MAIL_ENDPOINT,{method:'POST',body:fd,headers:{Accept:'application/json'}}).catch(function(){})}
